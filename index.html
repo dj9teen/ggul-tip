@@ -58,11 +58,10 @@
   /* search */
   .searchbar{
     position:sticky;top:0;z-index:20;
-    background:rgba(248,247,244,.94);
-    backdrop-filter:saturate(160%) blur(10px);
-    -webkit-backdrop-filter:saturate(160%) blur(10px);
-    padding:12px 0 10px;
+    background:var(--bg);
+    padding:10px 0 10px;
     margin:0 -4px;
+    box-shadow:0 6px 10px -8px rgba(0,0,0,.10);
   }
   .searchbox{
     display:flex;align-items:center;gap:8px;
@@ -186,7 +185,7 @@
     h1 .honey{background:linear-gradient(transparent 62%, #6b5410 62%);}
     .brand{color:#e5b93f;}
     .sub a{color:#f0c869;border-bottom-color:#6b5410;}
-    .searchbar{background:rgba(23,22,20,.94);}
+    .searchbar{box-shadow:0 6px 10px -8px rgba(0,0,0,.5);}
     .tag{background:#2b2822;color:#d8c48c;}
     .clear{background:#34302a;color:#bbb;}
     .card.featured{background:linear-gradient(180deg,#242015 0%,#201f1c 46%);}
@@ -208,7 +207,7 @@
   <div class="searchbar">
     <div class="searchbox">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명·키워드로 찾기 (예: 곰팡이, 샤워기)">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명·키워드로 찾기 (예: 샤워기, 얼룩)">
       <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
   </div>
