@@ -126,6 +126,13 @@
     padding:3px 8px;border-radius:6px;
     font-size:11.5px;font-weight:700;
   }
+  .num-badge{
+    display:inline-flex;align-items:center;
+    background:#2b1d00;color:#ffc93c;
+    padding:3px 8px;border-radius:6px;
+    font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;
+    letter-spacing:.02em;
+  }
   .meta time{font-variant-numeric:tabular-nums;}
   .reel-link{
     margin-left:auto;color:#8a8a8a;text-decoration:none;font-size:11.5px;
@@ -187,6 +194,7 @@
     .sub a{color:#f0c869;border-bottom-color:#6b5410;}
     .searchbar{box-shadow:0 6px 10px -8px rgba(0,0,0,.5);}
     .tag{background:#2b2822;color:#d8c48c;}
+    .num-badge{background:#ffc93c;color:#2b1d00;}
     .clear{background:#34302a;color:#bbb;}
     .card.featured{background:linear-gradient(180deg,#242015 0%,#201f1c 46%);}
     .badge{color:#2b1d00;}
@@ -207,7 +215,7 @@
   <div class="searchbar">
     <div class="searchbox">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="상품명·키워드로 찾기 (예: 샤워기, 얼룩)">
+      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="번호(예: 013) 또는 키워드(예: 샤워기, 얼룩)로 찾기">
       <button class="clear" id="clear" type="button" aria-label="검색어 지우기">✕</button>
     </div>
   </div>
@@ -259,6 +267,7 @@
     }
 
     var meta = el('div', 'meta');
+    if (item.no) meta.appendChild(el('span', 'num-badge', 'No.' + item.no));
     meta.appendChild(el('span', 'tag', item.emoji + ' ' + item.tag));
     meta.appendChild(el('time', null, item.date.replace(/-/g, '.')));
     if (item.reel) {
@@ -296,7 +305,8 @@
     var q = qEl.value.trim().toLowerCase();
     var shown = items.filter(function (it) {
       if (!q) return true;
-      var hay = [it.name, it.tag, it.topic, it.reason, it.price, it.date].join(' ').toLowerCase();
+      var noStr = it.no ? (it.no + ' no.' + it.no + ' ' + String(parseInt(it.no, 10))) : '';
+      var hay = [noStr, it.name, it.tag, it.topic, it.reason, it.price, it.date].join(' ').toLowerCase();
       return hay.indexOf(q) !== -1;
     });
 
